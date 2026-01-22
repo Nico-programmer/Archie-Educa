@@ -1,0 +1,85 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}Publicacion{% endblock %}
+
+{% block content %}
+<!-- Publicación del usuario -->
+<div class="container my-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-4">
+            {% if request.user.is_authenticated %}
+                <!-- Usuario -->
+                <div class="d-flex align-items-center mb-4 border-bottom pb-3">
+                    <i class="fa-solid fa-circle-user text-primary fs-3 me-2"></i>
+                    <h5 class="mb-0 fw-semibold">{{ request.user.username }}</h5>
+                </div>
+
+                <!-- Formulario -->
+                <form method="POST" enctype="multipart/form-data" class="px-2">
+                    {% csrf_token %}
+
+                    <input type="hidden" name="user_id" value="{{ user.id }}">
+
+                    <!-- Mensajes -->
+                    {% if message %}
+                        <div class="alert alert-success py-2 text-center">
+                            {{ message }}
+                        </div>
+                    {% endif %}
+
+                    <!-- Título -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold text-secondary">Título</label>
+                        <input type="text" class="form-control form-control-lg" placeholder="¿Qué deseas compartir hoy?" name="title" required>
+                    </div>
+
+                    <!-- Descripción -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold text-secondary">Descripción</label>
+                        <textarea name="description" class="form-control" rows="3" placeholder="Describe tu publicación..." required></textarea>
+                    </div>
+
+                    <!-- URL -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold text-secondary">URL o recurso externo (opcional)</label>
+                        <input type="url" class="form-control" placeholder="https://ejemplo.com/recurso" name="url">
+                    </div>
+
+                    <!-- Vista previa (imagen y documento) -->
+                    <div class="d-flex align-items-start gap-3 mb-3 flex-wrap" id="previewContainer">
+                        <!-- Aquí se insertan las vistas previas -->
+                    </div>
+
+                    <!-- Botones de carga -->
+                    <div class="d-flex align-items-center justify-content-between mt-4">
+                        <div class="d-flex align-items-center gap-4">
+                            <label class="text-secondary mb-0" title="Agregar imagen">
+                                <i class="fa-solid fa-image fs-5"></i>
+                                <input type="file" name="img" class="d-none" id="imageInput" accept="image/*" required>
+                            </label>
+
+                            <label class="text-secondary mb-0" title="Adjuntar archivo">
+                                <i class="fa-solid fa-paperclip fs-5"></i>
+                                <input type="file" name="file" class="d-none" id="fileInput">
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary px-4">
+                            <i class="fa-solid fa-paper-plane me-2"></i> Publicar
+                        </button>
+                    </div>
+                </form>
+            {% else %}
+                <div class="text-center py-4">
+                    <i class="fa-solid fa-lock text-muted fs-2 mb-2"></i>
+                    <p class="text-muted">Debes iniciar sesión para crear publicaciones.</p>
+                    <a href="{% url 'login' %}" class="btn btn-outline-primary btn-sm">Inicia sesión aquí</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script src="{% static "js/post.script.js" %}"></script>
+{% endblock %}

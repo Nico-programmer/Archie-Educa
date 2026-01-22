@@ -1,0 +1,43 @@
+.post-card {
+    transition: all 0.25s ease;
+    border: 1px solid #e9ecef;
+    background-color: #fff;
+}
+
+.post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    border-color: #d0d7de;
+}
+
+.post-card a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.post-card .card-body {
+    cursor: pointer;
+}
+
+.post-card:hover .post-title {
+    color: #0d6efd;
+}
+
+a.text-reset,
+a.text-reset:hover,
+a.text-reset:focus,
+a.text-decoration-none {
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+
+/* Ajustes responsive */
+@media (max-width: 768px) {
+    .card-body {
+        padding: 1.5rem;
+    }
+    .post-title {
+        font-size: 1.1rem;
+    }
+}

@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}Recursos{% endblock %}
+
+{% block content %}
+    <div class="container py-4">
+        <!-- Encabezado informativo -->
+        <div class="mb-4 text-center">
+            <h2 class="fw-bold text-primary">Videos y Juegos</h2>
+            <p class="text-secondary mb-1">
+                En este apartado encontrarás diversos juegos (interactivos) y videos relacionados con nuestro tema.
+            </p>
+            <p class="text-muted small">
+                Recuerdo: Al estar sin conexión no podrás interactuar con ningún video ni juego.
+            </p>
+        </div>
+
+        <!-- Galería de recursos -->
+        <div class="row g-4">
+            {% for r in resources %}
+            <div class="col-md-6">
+                <div class="card shadow border-0 rounded-4 overflow-hidden h-100">
+                    <div class="card-body p-3 d-flex flex-column">
+
+                        <h4 class="fw-semibold text-primary mb-3">{{ r.title }}</h4>
+                        <p class="fw-semibold text-secondary mb-3">{{ r.description }}</p>
+
+                        {% if r.type == "movie" and r.enlace %}
+                            <!-- Video directo -->
+                            <div class="ratio ratio-16x9 mb-3">
+                                {{ r.enlace|safe }}
+                            </div>
+                        {% elif r.type == "game" and r.enlace %}
+                            <!-- Juego directo -->
+                            <div class="ratio ratio-16x9 mb-3">
+                                {{ r.enlace|safe }}
+                            </div>
+                        {% elif r.description %}
+                            <p class="text-secondary small" style="white-space: pre-line;">
+                                {{ r.description|safe }}
+                            </p>
+                        {% endif %}
+
+                        <div class="mt-auto text-end small text-muted">
+                            <i class="fa-solid fa-clock me-1"></i> Publicado el {{ r.date|date:"d M Y" }}
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

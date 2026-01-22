@@ -1,0 +1,74 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<!-- Sección principal -->
+<section class="text-center mb-5">
+    <img src="{% static "img/logo.jpg" %}" alt="Logo Archie Educa" class="img-fluid mb-3" style="max-width: 220px; height: auto;">
+    <h1 class="display-4 fw-bold">Proyecto web - Archie Educa</h1>
+    <p class="lead text-secondary">Aprende, organiza, transforma.</p>
+</section>
+
+<!-- Sobre el proyecto -->
+<section class="mb-5">
+    <h3 class="fw-semibold">Bienvenido</h3>
+    <p class="text-justify">
+        Archie Educa es un proyecto web académico orientado a la formación archivística digital. 
+        Su objetivo es fortalecer los conocimientos sobre los procesos de planeación, producción, gestión y trámite documental, 
+        a través de una plataforma práctica, accesible y moderna.
+    </p>
+    <p class="text-justify">
+        Este sitio fue diseñado como un espacio de aprendizaje interactivo, donde los usuarios pueden acceder a cursos, lecturas, artículos 
+        y recursos que facilitan la comprensión de la gestión documental desde una perspectiva tecnológica y educativa.
+    </p>
+</section>
+
+<!-- Propósito -->
+<section class="mb-5">
+    <h3 class="fw-semibold">Propósito del Proyecto</h3>
+    <p class="text-justify">
+        Archie Educa busca integrar la teoría archivística con herramientas digitales que promuevan la educación autónoma y la actualización profesional.
+        El proyecto pretende acercar los conceptos de la gestión documental a distintos públicos mediante contenidos visuales, dinámicos y comprensibles.
+    </p>
+</section>
+
+<!-- Estructura -->
+<section class="mb-5">
+    <h3 class="fw-semibold">Estructura del Sitio</h3>
+    <p>La plataforma está compuesta por tres secciones principales:</p>
+    <ul>
+        <li><strong>Inicio:</strong> presentación del proyecto, su propósito y los integrantes.</li>
+        <li><strong>Blog:</strong> espacio informativo para compartir novedades, artículos y actualizaciones archivísticas.</li>
+        <li><strong>Cursos:</strong> módulo de formación donde el usuario puede aprender y evaluar sus conocimientos sobre los procesos archivísticos.</li>
+    </ul>
+</section>
+
+<!-- Equipo -->
+<section class="mb-5">
+    <h3 class="fw-semibold">Equipo de Trabajo</h3>
+    <p>
+        Este proyecto fue desarrollado como parte del módulo <i>Proyecto Web</i>, 
+        por estudiantes del programa de <strong>Ciencias de la Información y Bibliotecología</strong>, 
+        con el acompañamiento docente del área de gestión documental.
+    </p>
+
+    <p><strong>Integrantes:</strong></p>
+    <ul>
+        <li>Ana María Beltrán Orozco</li>
+        <li>Ana Dilce Lemus Rico</li>
+        <li>Nicolle Saray Gómez Quintero</li>
+    </ul>
+
+    <p><strong>Docente:</strong> John Eliecer Garzón Maldonado</p>
+</section>
+
+<!-- Cierre -->
+<section class="text-center">
+    <p class="fst-italic text-secondary">
+        Archie Educa representa una propuesta académica innovadora que combina la archivística y la tecnología 
+        para impulsar el conocimiento, la organización y la transformación digital del entorno documental.
+    </p>
+</section>
+{% endblock %}

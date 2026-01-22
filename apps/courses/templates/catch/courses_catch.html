@@ -1,0 +1,98 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %} comprar curso {% endblock %}
+
+{% block content %}
+<div class="container my-5" style="max-width: 1000px;">
+    {% if request.user.is_authenticated %}
+        <div class="card shadow-sm border-0 rounded-4 p-4">
+            
+            <div class="row g-4 align-items-center">
+
+                <!-- Información del curso -->
+                <div class="col-lg-6 col-md-12">
+                    <a href="{% url "course" c.id request.user.id %}" class="btn"><i class="fa-solid fa-arrow-left"></i> Volver</a>
+                    <div class="d-flex flex-column flex-md-row align-items-center align-items-md-start">
+                        <img src="{{ c.image.url }}" alt="Imagen del curso"
+                             class="img-fluid rounded-4 mb-3 mb-md-0 me-md-3"
+                             style="object-fit: cover; width: 180px; height: 180px;">
+                        <div>
+                            <h5 class="fw-bold mb-2">{{ c.title }}</h5>
+                            <p class="mb-1"><strong>Instructor:</strong> {{ c.user.username }}</p>
+                            <p class="text-success fw-semibold fs-5 mb-3">${{ c.price }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Información de pago -->
+                <div class="col-lg-6 col-md-12">
+                    <div class="card border-0 bg-light rounded-4 p-4 h-100 text-center">
+                        <img src="{% static 'img/qr.png' %}" alt="QR de pago"
+                             class="img-fluid mb-3 mx-auto"
+                             style="max-width: 150px;">
+                        <p class="fw-semibold mb-1">A nombre de: <span class="text-primary">Nicolás Paulo Vega</span></p>
+                        <p class="text-muted mb-2">También puedes enviar tu comprobante al número:</p>
+                        <h5 class="fw-bold text-success">310 207 5306</h5>
+                        <button class="btn btn-outline-primary mt-3" data-bs-toggle="modal" data-bs-target="#comprobanteModal">
+                            <i class="fa-solid fa-paper-plane me-1"></i> Enviar comprobante
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal para enviar comprobante -->
+        <div class="modal fade" id="comprobanteModal" tabindex="-1" aria-labelledby="comprobanteModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content rounded-4">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold" id="comprobanteModalLabel">
+                            <i class="fa-solid fa-file-invoice-dollar text-primary me-2"></i> Enviar comprobante de pago
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form method="POST" enctype="multipart/form-data" action="{% url 'receipt' user.id c.id %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="user_id" value="{{ user.id }}">
+                            <input type="hidden" name="course_id" value="{{ c.id }}">
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Nombre del titular</label>
+                                <input type="text" name="name" class="form-control" placeholder="Ejemplo: Juan Pérez" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Correo electrónico</label>
+                                <input type="email" name="email" class="form-control" placeholder="Ejemplo: correo@dominio.com" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Comprobante de pago</label>
+                                <input type="file" name="file" class="form-control" accept=".jpg,.jpeg,.png,.pdf" required>
+                                <div class="form-text">Formatos permitidos: JPG, PNG o PDF.</div>
+                            </div>
+
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-success px-4">
+                                    <i class="fa-solid fa-paper-plane me-1"></i> Enviar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    {% else %}
+        <!-- Si no está autenticado -->
+        <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+            <p class="text-muted mb-3">Debes iniciar sesión para comprar cursos.</p>
+            <a href="{% url 'login' %}" class="btn btn-outline-primary">
+                <i class="fa-solid fa-right-to-bracket me-1"></i> Iniciar sesión
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

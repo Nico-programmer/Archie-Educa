@@ -1,0 +1,63 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+        <!-- Logo -->
+        <a href="/" class="navbar-brand fw-bold">
+            Archie Educa
+        </a>
+
+        <!-- Botón Responsive -->
+        <button 
+            class="navbar-toggler" 
+            type="button" 
+            data-bs-toggle="collapse" 
+            data-bs-target="#navbarNav" 
+            aria-controls="navbarNav" 
+            aria-expanded="false" 
+            aria-label="Toggle navigation"
+        >
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Enlaces -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a href="{% url "home" %}" class="nav-link">Inicio</a></li>
+                <li class="nav-item"><a href="{% url "blog" %}" class="nav-link">Blog</a></li>
+                <li class="nav-item"><a href="{% url "courses" %}" class="nav-link">Cursos</a></li>
+                <li class="nav-item"><a href="{% url "video/game" %}" class="nav-link">Videos/Juegos</a></li>
+            </ul>
+
+            <!-- Iconos a la derecha -->
+            <ul class="navbar-nav ms-auto">
+
+                <!-- Usuario -->
+                <li class="nav-item dropdown">
+                    <a 
+                        href="#" 
+                        class="nav-link dropdown-toggle d-flex align-items-center" 
+                        id="userDropdown" 
+                        role="button" 
+                        data-bs-toggle="dropdown" 
+                        aria-expanded="false"
+                    >
+                        <i class="fa-solid fa-user-circle fs-5 me-1"></i>
+                        {% if request.user.is_authenticated %}
+                            {{ request.user.username }}
+                        {% else %}
+                            Usuario
+                        {% endif %}
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                        {% if request.user.is_authenticated %}
+                            <li><a href="{% url 'logout' %}" class="dropdown-item text-danger"><i class="fa-solid fa-door-closed me-2"></i> Cerrar sesión</a></li>
+                        {% else %}
+                            <li><a href="{% url 'login' %}" class="dropdown-item"><i class="fa-solid fa-right-to-bracket me-2"></i> Iniciar sesión</a></li>
+                            <li><a href="{% url 'register' %}" class="dropdown-item"><i class="fa-solid fa-user-plus me-2"></i> Registrarse</a></li>
+                        {% endif %}
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
